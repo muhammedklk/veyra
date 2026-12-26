@@ -1,0 +1,97 @@
+.crane-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: size;
+  width: 100%;
+  height: 82vh;
+  height: 82svh;
+  background: #badff9;
+}
+
+.crane-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 85% 10%, #ffffff3d, transparent 68%),
+    radial-gradient(ellipse at 7% 85%, #ffffff82, transparent 47%),
+    linear-gradient(177deg, #8eb9d5, #b4cedf 52%, #ecf3f5 100%);
+  opacity: 0;
+}
+
+.crane-scene[data-render="ready"]::before {
+  opacity: 1;
+}
+
+.crane-scene canvas,
+.crane-scene .crane-poster {
+  position: absolute;
+  left: 44.5%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.crane-scene .crane-poster {
+  max-width: none;
+  width: min(84cqw, 168cqh);
+  height: auto;
+  mask-image: linear-gradient(transparent, #000 13% 87%, transparent),
+    linear-gradient(to right, transparent, #000 14% 86%, transparent);
+  mask-composite: intersect;
+}
+
+.crane-scene[data-render="ready"] .crane-poster,
+.crane-scene:not([data-render="ready"]) canvas,
+.crane-title svg:last-child {
+  visibility: hidden;
+}
+
+.crane-scene .crane-title {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: 54%;
+  margin: 0;
+  pointer-events: none;
+}
+
+.crane-title svg {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: auto;
+  transform: translateY(-50%);
+  overflow: visible;
+  fill: #fff;
+  font: 400 129px/1 "Anton", Impact, sans-serif;
+  letter-spacing: 0;
+  filter: drop-shadow(0 .35cqw .25cqw #25455c26) drop-shadow(0 .9cqw 1cqw #29485f30);
+}
+
+@container (aspect-ratio < 1.35) {
+  .crane-scene canvas,
+  .crane-scene .crane-poster {
+    left: 50%;
+  }
+
+  .crane-scene .crane-poster {
+    width: min(168cqw, 146cqh);
+  }
+
+  .crane-scene .crane-title {
+    top: 83%;
+  }
+
+  .crane-title svg:first-child {
+    visibility: hidden;
+  }
+
+  .crane-title svg:last-child {
+    visibility: visible;
+    font-size: 143px;
+  }
+}

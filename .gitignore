@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.veyra-private/
+.env*
+*.log

@@ -1,0 +1,92 @@
+.net-section{
+  --net-space:clamp(60px,7vw,135px);
+  display:grid;
+  grid-template-columns:37% 1fr;
+  padding-inline:calc(var(--gutter) - var(--inset));
+  background:#eef6fb;
+}
+.net-heading{padding-top:var(--net-space)}
+.net-heading h2{font-size:clamp(42px,4.4vw,88px)}
+.net-options{padding-bottom:var(--net-space)}
+.net-routes{margin:clamp(28px,3.3vw,58px) 0 30px;border-top:1px solid #cad8e1}
+.net-route{
+  display:flex;
+  width:100%;
+  gap:clamp(8px,1vw,20px);
+  align-items:center;
+  min-height:clamp(58px,4.65vw,84px);
+  color:var(--muted);
+  font-size:clamp(15px,1.3vw,23px);
+  font-weight:510;
+  border-bottom:1px solid #cad8e1;
+  transition:color .3s;
+}
+.net-route span{display:flex;align-items:center;gap:.5em}
+.net-route small{font-size:clamp(12px,1vw,16px);margin-left:auto;letter-spacing:-.015em;font-weight:450}
+.net-route[aria-pressed=true]{color:var(--ink);box-shadow:0 1px var(--orange);border-color:var(--orange)}
+.net-route[aria-pressed=true] .net-icon{color:var(--orange)}
+.net-detail{color:var(--muted);margin-bottom:25px;font-size:clamp(15px,1.1vw,19px);min-height:4.65em}
+.net-chart{
+  grid-column:2;
+  grid-row:1/3;
+  position:relative;
+  margin-right:calc(var(--inset) - var(--gutter));
+  overflow:hidden;
+  mask-image:linear-gradient(to right,transparent,black 19%);
+}
+.net-map{position:absolute;left:50%;top:50%;width:min(94%,1150px);transform:translate(-50%,-50%);overflow:visible}
+.net-geography{transition:transform .8s var(--ease)}
+.net-land{fill:#c7dae7}
+.net-grid{fill:none;stroke:#fff;stroke-width:.8;opacity:.65}
+.net-journey{animation:net-show .45s .42s both}
+.net-arc,.net-traveller{fill:none;stroke-linecap:round}
+.net-arc{stroke:var(--orange);stroke-width:3.5;stroke-dasharray:1;animation:net-draw 1.1s .48s var(--ease) both}
+.net-traveller{stroke:var(--ink);stroke-width:11;stroke-dasharray:.001 .999;animation:net-draw 3.2s .72s ease-in-out infinite}
+.net-stop{stroke:#fff;stroke-width:4;fill:var(--orange)}
+.net-halo{fill:var(--orange);opacity:.18}
+.net-name{
+  fill:var(--ink);
+  font-size:26px;
+  font-weight:600;
+  letter-spacing:-.04em;
+  paint-order:stroke;
+  stroke:#eef6fb;
+  stroke-width:6;
+  stroke-linejoin:round;
+}
+@keyframes net-show{from{opacity:0}to{opacity:1}}
+@keyframes net-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(hover:hover){
+  .net-route:hover{color:var(--ink)}
+  .net-route:hover .net-icon{color:var(--orange)}
+}
+@media(max-width:1080px){
+  .net-section{grid-template-columns:41% 1fr}
+  .net-name{font-size:30px}
+}
+@media(max-width:860px){
+  .net-section{display:block;--net-space:50px}
+  .net-chart{
+    margin:12px calc(var(--inset) - var(--gutter)) 0;
+    height:clamp(224px,63vw,395px);
+    mask-image:linear-gradient(to bottom,transparent,black 13%,black 87%,transparent);
+  }
+  .net-map{width:min(100%,630px)}
+  .net-routes{margin-top:10px}
+  .net-route{font-size:17px;gap:12px}
+}
+@media(max-width:520px){
+  .net-heading,.net-options{padding-inline:10px}
+  .net-name{font-size:35px}
+  .net-route{font-size:15px;gap:8px}
+  .net-route small{font-size:12px}
+  .net-route span{gap:5px}
+}
+@media(max-width:375px){
+  .net-icon{display:none}
+  .net-route{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .net-journey,.net-arc{animation:none}
+  .net-traveller{display:none}
+}
