@@ -1,5 +1,6 @@
-import {useEffect, useState, useRef} from 'react'
+import {useCallback, useEffect, useState, useRef} from 'react'
 import {Link} from 'react-router-dom'
+import {useLenis} from 'lenis/react'
 import {ArrowLeft, ArrowRight, ArrowDown, ArrowUpRight, Pause, Play, Package} from './icons'
 import {services, photo, servicePath} from './content'
 import {Button} from './Layout'
@@ -16,10 +17,21 @@ export default function Hero(){
   const running=!paused && visible
   const {name,id,Icon}=scenes[index]
   const change=step=>setIndex(i=>(i+step+scenes.length)%scenes.length)
+  const syncShift=useCallback(scrollY=>{
+    const hero=root.current
+    if(hero) hero.style.setProperty('--shift',Math.min(scrollY,hero.clientHeight)*.15+'px')
+  },[])
+  const handleLenis=useCallback(({scroll})=>syncShift(scroll),[syncShift])
+  const lenis=useLenis(handleLenis)
+  const scrollToSection=(event,target)=>{
+    if(!lenis) return
+    event.preventDefault()
+    lenis.scrollTo(target)
+  }
 
   useEffect(()=>{
     const hero=root.current
-    const resize=()=>hero.style.setProperty('--shift',Math.min(window.scrollY,hero.clientHeight)*.15+'px')
+    const resize=()=>syncShift(window.scrollY)
     const inView=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting))
     inView.observe(hero)
     const tab=()=>setVisible(!document.hidden && hero.getBoundingClientRect().bottom>0)
@@ -58,7 +70,7 @@ export default function Hero(){
       <h1><span>Logistics</span>{' '}<span>in motion<span className="period">.</span></span></h1>
       <p>One partner for road, ocean and air freight.</p>
       <div className="hero-actions">
-        <a className="btn orange" href="#services">Explore services <ArrowDown size={18} weight="bold"/></a>
+        <a className="btn orange" href="#services" onClick={e=>scrollToSection(e,'#services')}>Explore services <ArrowDown size={18} weight="bold"/></a>
         <Button to="/track" Icon={null} theme="glass"><Package size={20} weight="regular"/>Track shipment</Button>
       </div>
     </div>
@@ -71,7 +83,7 @@ export default function Hero(){
         <span className="slide-count">0{index+1} <span>/ 03</span></span>
         <Link className="mode-link" key={id} to={servicePath(id)}><Icon size={23}/>{name}<ArrowUpRight size={15}/></Link>
       </div>
-      <a href="#about" className="scroll-link"><ArrowDown size={17}/>Scroll to explore</a>
+      <a href="#about" className="scroll-link" onClick={e=>scrollToSection(e,'#about')}><ArrowDown size={17}/>Scroll to explore</a>
       <div className="scene-arrows">
         <button aria-label="Previous scene" onClick={()=>change(-1)}><ArrowLeft/></button>
         <button aria-label="Next scene" onClick={()=>change(1)}><ArrowRight/></button>

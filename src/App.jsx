@@ -1,5 +1,6 @@
-import {useLayoutEffect} from 'react'
+import {useLayoutEffect, useRef} from 'react'
 import {Route, Routes, useLocation} from 'react-router-dom'
+import {ReactLenis, useLenis} from 'lenis/react'
 import Hero from './Hero'
 import {Header, Footer, Callout} from './Layout'
 import {Intro, ServicesSection, ProcessSection, IndustriesSection, GreenSection} from './Sections'
@@ -31,13 +32,34 @@ export const titles = {
   ...Object.fromEntries(services.map(s=>[servicePath(s.id),s.name]))
 }
 
-export function App() {
+const lenisOptions = {
+  lerp: 0.09,
+  smoothWheel: true,
+  allowNestedScroll: true,
+  stopInertiaOnNavigate: true,
+  autoRaf: true,
+  respectReducedMotion: true,
+}
+
+function AppShell() {
   const {pathname,search,key}=useLocation()
+  const lenis=useLenis()
+  const lenisRef=useRef(lenis)
+  lenisRef.current=lenis
+
   useLayoutEffect(()=>{
     document.title='Veyra — '+(titles[pathname]||'Page not found')
+    const activeLenis=lenisRef.current
+    activeLenis?.reset()
     const target=window.location.hash && document.getElementById(window.location.hash.slice(1))
-    if(target) target.scrollIntoView({behavior:'instant'})
-    else window.scrollTo({top:0,behavior:'instant'})
+    if(target){
+      if(activeLenis) activeLenis.scrollTo(target,{immediate:true})
+      else target.scrollIntoView({behavior:'instant'})
+    }else{
+      if(activeLenis) activeLenis.scrollTo(0,{immediate:true})
+      else window.scrollTo({top:0,behavior:'instant'})
+    }
+    activeLenis?.resize()
     const observer=new IntersectionObserver(entries=>{
       for(const entry of entries) if(entry.isIntersecting){
         entry.target.classList.remove('waiting')
@@ -74,4 +96,8 @@ export function App() {
     </main>
     <Footer/>
   </>
+}
+
+export function App() {
+  return <ReactLenis root options={lenisOptions}><AppShell/></ReactLenis>
 }

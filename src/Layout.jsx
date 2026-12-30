@@ -1,5 +1,6 @@
 import {useState, useEffect, useRef} from 'react'
 import {Link, NavLink, useLocation} from 'react-router-dom'
+import {useLenis} from 'lenis/react'
 import {ArrowUpRight, ArrowUp, CaretDown, List, X, Package, FastForward, ArrowRight} from './icons'
 import {services, companyLinks, servicePath} from './content'
 
@@ -52,7 +53,7 @@ export function Header(){
   return <header className={'mast '+(small?'compact ':'')+(mobile?'expanded':'')} ref={header} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget) && e.relatedTarget)close()}}>
     <div className="mast-inner">
       <Brand/>
-      <nav aria-label="Main menu" className="nav" id="navigation">
+      <nav aria-label="Main menu" className="nav" id="navigation" data-lenis-prevent>
         <NavLink className="nav-item" to="/">Home</NavLink>
         {group('Services',[['All services','/services'],...services.map(s=>[s.name,servicePath(s.id),s.Icon])],pathname.startsWith('/services'))}
         <NavLink className="nav-item" to="/network">Network</NavLink>
@@ -79,13 +80,19 @@ export function Callout(){
 }
 
 export function Footer(){
+  const lenis=useLenis()
   const links=[['Services',services.map(s=>[s.name,servicePath(s.id)])],['Company',companyLinks],['Shipping',[['Our network','/network'],['Industries','/industries'],['Track shipment','/track'],['Get a quote','/quote']]]]
+  const scrollTop=()=>{
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+    if(lenis) lenis.scrollTo(0,{immediate:reduced})
+    else window.scrollTo({top:0,behavior:reduced?'instant':'smooth'})
+  }
   return <footer className="footer wrap">
     <div className="footer-grid">
       <div><Brand/><p>Road, ocean and air freight<br/>with storage between stops.</p></div>
       {links.map(([section,items])=><div className="footer-links" key={section}><h3>{section}</h3>{items.map(([label,url])=><Link key={url} to={url}>{label}</Link>)}</div>)}
     </div>
-    <div className="foot-end"><span>© {new Date().getFullYear()} Veyra Logistics</span><Link to="/privacy">Privacy</Link><button onClick={()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>Back to top <ArrowUp/></button></div>
+    <div className="foot-end"><span>© {new Date().getFullYear()} Veyra Logistics</span><Link to="/privacy">Privacy</Link><button onClick={scrollTop}>Back to top <ArrowUp/></button></div>
   </footer>
 }
 

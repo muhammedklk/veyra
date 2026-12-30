@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import "@fontsource-variable/inter";
 import "@fontsource/anton/latin-400.css";
+import "lenis/dist/lenis.css";
 import "./styles.css";
 import { App } from "./App.jsx";
 

@@ -1,5 +1,6 @@
 import {useState, useRef, useEffect} from 'react'
 import {Link} from 'react-router-dom'
+import {useLenis} from 'lenis/react'
 import {ArrowRight, ArrowLeft, ArrowUpRight, Plus, Minus, Leaf} from './icons'
 import {Label, TextLink} from './Layout'
 import {services, servicePath, photo, industries, steps, environmental} from './content'
@@ -50,6 +51,7 @@ export function ServicesSection(){
 export function ProcessSection(){
   const [active,setActive]=useState(0)
   const track=useRef()
+  const lenis=useLenis()
   useEffect(()=>{
     const el=track.current
     function update(){
@@ -68,7 +70,9 @@ export function ProcessSection(){
     const el=track.current
     const range=el.offsetHeight-window.innerHeight
     if(range<10 || getComputedStyle(el.firstElementChild).position!=='sticky'){setActive(i);return}
-    window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY+range*((i+.5)/steps.length),behavior:'instant'})
+    const top=el.getBoundingClientRect().top+window.scrollY+range*((i+.5)/steps.length)
+    if(lenis) lenis.scrollTo(top,{immediate:true})
+    else window.scrollTo({top,behavior:'instant'})
   }
   return <section className="process-track" ref={track} aria-label="Shipping process">
     <div className="process-anchor">
